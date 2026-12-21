@@ -1,13 +1,14 @@
-import classificador
+from classificador import Classificador
 import validador
 from categorias import categorias
 
+classificador = Classificador(categorias)
 
 def main() -> None:
      print("Olá eu sou o SupportBot!")
      while True:
-          mensagem_original: str = input("Como eu posso ajudar?\n")
           print()
+          mensagem_original: str = input("Como eu posso ajudar?\n")
           mensagem_normalizada: str = mensagem_original.lower().strip()
           if mensagem_normalizada == "sair":
                print("Encerrando o SupportBot. Até logo!")
@@ -16,7 +17,7 @@ def main() -> None:
                print("Mensagem inválida. Por favor, digite uma mensagem válida.")
                continue
 
-          categoria = classificador.classificar_mensagem(mensagem_normalizada, categorias)
+          categoria = classificador.classificar_mensagem(mensagem_normalizada)
           print(f"Mensagem encaminhada para o setor {categoria}!")
 
 
