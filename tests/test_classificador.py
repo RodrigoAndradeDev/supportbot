@@ -1,30 +1,19 @@
 from classificador import Classificador
 from categorias import categorias
+import pytest
 
 classificador = Classificador(categorias)
 
-def test_categoria_financeiro():
-    mensagem = "Preciso do boleto"
-    categoria = classificador.classificar_mensagem(mensagem)
-    assert categoria == "financeiro"
+@pytest.mark.parametrize("mensagem, categoria", [
+    ("Preciso do boleto", "financeiro"),
+    ("Estou com um erro", "suporte_tecnico"),
+    ("Esqueci minha senha", "cadastro_acesso"),
+    ("Qual o preço?", "comercial"),
+    ("Bom dia", "generalista")
+])
 
-def test_categoria_suporte_tecnico():
-    mensagem = "Estou com um erro"
-    categoria = classificador.classificar_mensagem(mensagem)
-    assert categoria == "suporte_tecnico"
-
-def test_categoria_cadastro_acesso():
-    mensagem = "Esqueci minha senha"
-    categoria = classificador.classificar_mensagem(mensagem)
-    assert categoria == "cadastro_acesso"
-
-def test_categoria_comercial():
-    mensagem = "Qual o preço?"
-    categoria = classificador.classificar_mensagem(mensagem)
-    assert categoria == "comercial"
-
-def test_categoria_generalista():
-    mensagem = "Bom dia"
-    categoria = classificador.classificar_mensagem(mensagem)
-    assert categoria == "generalista"
+def test_categoria_financeiro(mensagem, categoria):
+    result = classificador.classificar_mensagem(mensagem)
+    assert result == categoria
+ 
 
