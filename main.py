@@ -36,9 +36,11 @@ def escolha_para_usuario(categoria: list[str]):
      lista_enumerada = enumerate(categoria)
 
      print(f"Qual destes setores você deseja que sua mensagem seja encaminhada?\n")
-     for num, obj in lista_enumerada:
-          print(f"{num+1} -> {obj}\n")
+     
      while True:
+          lista_enumerada = enumerate(categoria)
+          for num, obj in lista_enumerada:
+                    print(f"{num+1} -> {obj}\n")
           try:
                num_escolhido = int(input())
                if 1 <= num_escolhido <= (len(categoria)):
