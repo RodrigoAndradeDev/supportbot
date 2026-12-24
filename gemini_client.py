@@ -1,5 +1,8 @@
 from config import get_gemini_api_key
 import requests
+from prompts import PROMPT_CLASSIFICACAO
+import json
+from categorias import categorias
 
 def gerar_resposta(mensagem: str) -> str:
     api_key = get_gemini_api_key()
@@ -8,6 +11,13 @@ def gerar_resposta(mensagem: str) -> str:
         "Content-Type": "application/json"
     }
     body={
+        "systemInstruction": {
+        "parts": [
+            {
+                "text": PROMPT_CLASSIFICACAO
+            }
+        ]
+    },
         "contents": [
             {
                 "parts": [
@@ -29,7 +39,6 @@ def gerar_resposta(mensagem: str) -> str:
         )
         response.raise_for_status()
         resultado = response.json()
-
         return resultado["candidates"][0]["content"]["parts"][0]["text"]
     except requests.exceptions.HTTPError as erro:
         print("Erro HTTP: ", erro)
@@ -45,4 +54,30 @@ def gerar_resposta(mensagem: str) -> str:
         print("Resposta inválido recebida do Gemini:", erro)
         raise
 
-print(gerar_resposta("Olá, tudo bem?"))
+def classificar_mensagem_ia(mensagem: str) -> list[str]:
+    mensagem_ia = gerar_resposta(mensagem)
+    mensagem_ia = json.loads(mensagem_ia)
+
+    if not isinstance(mensagem_ia, list):
+        raise ValueError("A resposta deve ser uma lista")
+
+    if not mensagem_ia:
+        raise ValueError("A lista de categorias está vazia")
+
+    for categoria in mensagem_ia:
+        if not isinstance(categoria, str):
+            raise ValueError("A categoria deve ser uma string")
+
+        if categoria not in categorias and categoria != "generalista":
+            raise ValueError(f"Categoria inválida: {categoria}")
+
+    if len(mensagem_ia) != len(set(mensagem_ia)):
+        raise ValueError("Existem categorias duplicadas")
+
+    if "generalista" in mensagem_ia:
+        if len(mensagem_ia) > 1:
+            raise ValueError("Generalista não pode acompanhar outras categorias")
+
+        return []
+
+    return mensagem_ia
