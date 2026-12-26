@@ -1,83 +1,62 @@
-
 # SupportBot
 
-Automated customer support triage system designed to classify customer requests, resolve ambiguous intents, and route messages to the appropriate department.
+SupportBot is an intelligent customer support routing system that
+combines Large Language Models (LLMs) with rule-based classification
+to identify customer intentions and recommend the appropriate department.
 
 ## Overview
 
-SupportBot addresses a common operational challenge in customer service: the manual classification and routing of incoming requests.
+Incorrectly routed customer requests can increase response times,
+operational costs, and customer dissatisfaction.
 
-The system uses a deterministic classification engine based on keyword scoring, with planned integration of Large Language Models (LLMs) to improve contextual understanding and classification capabilities.
-
-The architecture prioritizes reliability, maintainability, extensibility, and measurable performance.
-
-## Objectives
-
-- Automate customer support request classification.
-- Reduce manual message triage.
-- Identify and resolve ambiguous customer intents.
-- Improve request routing accuracy.
-- Ensure system reliability through automated testing.
-- Enable integration with AI-powered classification models.
+SupportBot addresses this problem by combining AI-powered intent
+classification with a deterministic fallback mechanism, allowing the
+application to remain operational when external AI services fail.
 
 ## Features
 
-- Interactive command-line interface.
-- Message normalization and validation.
-- Keyword-based intent recognition.
-- Score-based classification engine.
-- Ambiguity detection and resolution.
-- Interactive department selection.
-- Input validation and exception handling.
-- Modular and extensible architecture.
-- Automated parameterized unit tests.
+- AI-powered intent classification using Google Gemini
+- Rule-based classification
+- Automatic fallback mechanism
+- Ambiguity detection and interactive department selection
+- Input validation and normalization
+- LLM output validation
+- Prompt injection mitigation
+- Secure API credential management
+- HTTP exception handling
+- Automated testing with Pytest
 
 ## Supported Departments
 
-| Department | Responsibilities |
+| Department | Responsibility |
 |---|---|
-| Finance | Payments, invoices, billing and transactions. |
-| Technical Support | Errors, bugs, failures and technical issues. |
-| Account and Access | Registration, authentication and account recovery. |
-| Commercial | Products, services, pricing and offers. |
-| General | Requests without a matching classification. |
+| Financial | Payments, invoices and billing |
+| Technical Support | System errors and technical issues |
+| Account and Access | Registration, authentication and account recovery |
+| Commercial | Products, services and pricing |
+| General Support | Unclassified requests |
 
-## Classification Workflow
+## Technologies
 
-1. Receive the customer request.
-2. Normalize and validate the message.
-3. Identify relevant keywords.
-4. Calculate category scores.
-5. Identify the highest-scoring categories.
-6. Resolve ambiguities when necessary.
-7. Route the request to the appropriate department.
+- Python
+- Google Gemini API
+- Requests
+- Python-dotenv
+- Pytest
+- Git and GitHub
 
 ## Architecture
 
-SupportBot follows a modular architecture that separates message processing, classification, validation, and user interaction.
-
-| Component | Responsibility |
-|---|---|
-| main.py | Application execution and user interaction. |
-| classificador.py | Classification engine and category scoring. |
-| categorias.py | Department definitions and classification keywords. |
-| validador.py | Message validation. |
-| tests/ | Automated verification of system behavior. |
-
-## Technology Stack
-
-- Python 3.14
-- Pytest
-- Git
-
-## Engineering Principles
-
-- Object-Oriented Programming
-- Single Responsibility Principle
-- Separation of Concerns
-- Modular Architecture
-- Defensive Programming
-- Automated Testing
+```mermaid
+flowchart TD
+    A[User Input] --> B[Input Validation]
+    B --> C[Classification Service]
+    C --> D[Gemini Classifier]
+    D -->|Valid Response| E[Classification Result]
+    D -->|Failure or Invalid Response| F[Rule-Based Classifier]
+    F --> E
+    E --> G[Department Selection]
+```
 
 ## Project Structure
 
@@ -85,11 +64,17 @@ SupportBot follows a modular architecture that separates message processing, cla
 SupportBot/
 ├── main.py
 ├── classificador.py
+├── servico_classificacao.py
+├── gemini_client.py
 ├── categorias.py
 ├── validador.py
+├── prompts.py
+├── config.py
 ├── tests/
 │   ├── test_classificador.py
-│   └── test_validador.py
+│   ├── test_validador.py
+│   ├── test_gemini_client.py
+│   └── test_servico_classificacao.py
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -104,24 +89,16 @@ git clone https://github.com/RodrigoAndradeDev/supportbot.git
 cd supportbot
 ```
 
-Create a virtual environment:
+Create and activate a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-Activate the virtual environment.
-
-Windows (PowerShell):
+On Windows:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
-```
-
-Linux/macOS:
-
-```bash
-source .venv/bin/activate
 ```
 
 Install dependencies:
@@ -130,100 +107,93 @@ Install dependencies:
 python -m pip install -r requirements.txt
 ```
 
-## Running the Application
+## Configuration
+
+Create a `.env` file in the project root:
+
+```env
+GEMINI_API_KEY=your_api_key_here
+```
+
+Never expose or commit API credentials.
+
+SupportBot can operate using its rule-based classifier when the API
+key is missing or the Gemini service is unavailable.
+
+## Usage
 
 ```bash
 python main.py
 ```
 
+Example:
+
+```text
+Como eu posso ajudar?
+Preciso de ajuda com meu boleto
+
+Mensagem encaminhada para o setor financeiro
+```
+
 ## Automated Testing
 
-Execute the test suite:
+Run the test suite:
 
 ```bash
 python -m pytest -v
 ```
 
-### Test Results
+Current results:
 
-| Component | Total | Passed | Failed |
-|---|---:|---:|---:|
-| Classification Engine | 10 | 10 | 0 |
-| Message Validator | 8 | 8 | 0 |
-| Total | 18 | 18 | 0 |
+| Test Category | Passed |
+|---|---:|
+| Rule-based classification | 10 |
+| Input validation | 8 |
+| LLM output validation | 15 |
+| Fallback and service orchestration | 8 |
+| Total | 41 |
 
-Current test pass rate: 100%.
+Tests use mocked AI responses and simulated failures to validate
+application behavior without consuming API tokens.
 
-### Tested Scenarios
+Classification accuracy is evaluated separately.
 
-- Individual category classification.
-- Multiple matching categories.
-- Score-based category selection.
-- Ambiguous requests.
-- Unclassified messages.
-- Repeated keywords.
-- Empty messages.
-- Invalid message content.
+## Security and Reliability
 
-## Current Limitations
+- Environment-based credential management
+- Restricted classification categories
+- LLM response validation
+- Prompt injection mitigation
+- HTTP request timeout
+- Automatic fallback on expected failures
 
-The deterministic classification engine relies on predefined keywords and substring matching.
+Prompt-based restrictions and output validation reduce risks but
+do not guarantee complete protection against prompt injection.
 
-Consequently, classification accuracy may be affected by synonyms, spelling variations, contextual ambiguity, and partial keyword matches.
+The current application demonstrates routing decisions through a
+command-line interface and does not dispatch requests to external
+customer support systems.
 
-The current interface operates through the command line. Department routing is represented by classification results rather than integration with external ticket management platforms.
+Do not submit confidential customer information to the API.
 
-## Development Roadmap
+## Roadmap
 
-### Phase 1 — Core Classification Engine
-
-- [x] Interactive command-line interface
-- [x] Message normalization
-- [x] Message validation
-- [x] Keyword-based classification
-
-### Phase 2 — Architecture and Reliability
-
-- [x] Modular architecture
-- [x] Object-oriented classification engine
-- [x] Score-based classification
-- [x] Ambiguity detection and resolution
-- [x] Input validation
-- [x] Exception handling
-- [x] Automated unit testing
-
-### Phase 3 — AI Integration
-
-- [ ] Large Language Model integration
-- [ ] HTTP and JSON communication
-- [ ] Prompt engineering
-- [ ] Structured output validation
-- [ ] Classification strategy abstraction
-- [ ] Deterministic fallback mechanism
-- [ ] Secure API credential management
-- [ ] Integration testing
-
-### Phase 4 — Performance Evaluation and Security
-
-- [ ] Labeled evaluation dataset
-- [ ] Classification accuracy metrics
-- [ ] Comparative classifier evaluation
-- [ ] Error analysis
-- [ ] Latency analysis
-- [ ] Operational cost analysis
-- [ ] Prompt injection testing
-- [ ] Reliability and security validation
-
-## Project Status
-
-Under active development.
-
-The deterministic classification engine is implemented and its current unit test suite is passing. AI-powered classification and comparative performance evaluation are planned for subsequent releases.
+- [x] Rule-based classification
+- [x] Automated testing
+- [x] LLM integration
+- [x] Prompt engineering
+- [x] Structured response validation
+- [x] Automatic fallback
+- [ ] Classification accuracy evaluation
+- [ ] Performance and token consumption analysis
+- [ ] Security evaluation
+- [ ] Web interface
+- [ ] Cloud deployment
 
 ## Author
 
-**Rodrigo Andrade**
+Rodrigo Andrade
 
-Software Engineering | Software Development | Artificial Intelligence
+Software Engineering
 
-GitHub: [RodrigoAndradeDev](https://github.com/RodrigoAndradeDev)
+GitHub: https://github.com/RodrigoAndradeDev

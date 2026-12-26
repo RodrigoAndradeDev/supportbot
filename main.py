@@ -1,8 +1,6 @@
-from classificador import Classificador
 import validador
-from categorias import categorias
+from servico_classificacao import classificar_mensagem
 
-classificador = Classificador(categorias)
 
 
 def main() -> None:
@@ -18,7 +16,7 @@ def main() -> None:
                print("Mensagem inválida. Por favor, digite uma mensagem válida.")
                continue
 
-          categoria = classificador.classificar_mensagem(mensagem_normalizada)
+          categoria = classificar_mensagem(mensagem_normalizada)
           mandar_mensagem_ao_usuario(categoria)
 
 
@@ -33,10 +31,7 @@ def mandar_mensagem_ao_usuario(categoria: list[str]):
 
 
 def escolha_para_usuario(categoria: list[str]):
-     lista_enumerada = enumerate(categoria)
-
-     print(f"Qual destes setores você deseja que sua mensagem seja encaminhada?\n")
-     
+     print(f"Qual destes setores você deseja que sua mensagem seja encaminhada?\n") 
      while True:
           lista_enumerada = enumerate(categoria)
           for num, obj in lista_enumerada:
