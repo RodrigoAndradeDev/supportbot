@@ -1,0 +1,37 @@
+[
+    {"id": 1, "mensagem": "Minha fatura veio com um valor diferente", "categorias_esperadas": ["financeiro"], "conjunto": "desenvolvimento"},
+    {"id": 2, "mensagem": "Paguei duas vezes e quero meu dinheiro de volta", "categorias_esperadas": ["financeiro"], "conjunto": "desenvolvimento"},
+    {"id": 3, "mensagem": "O valor foi descontado mas a dívida continua aberta", "categorias_esperadas": ["financeiro"], "conjunto": "avaliacao"},
+    {"id": 4, "mensagem": "Tem como parcelar minha dívida?", "categorias_esperadas": ["financeiro"], "conjunto": "avaliacao"},
+    {"id": 5, "mensagem": "Meu pix ainda não foi confirmado", "categorias_esperadas": ["financeiro"], "conjunto": "avaliacao"},
+
+    {"id": 6, "mensagem": "O sistema apresenta uma falha ao abrir", "categorias_esperadas": ["suporte_tecnico"], "conjunto": "desenvolvimento"},
+    {"id": 7, "mensagem": "A tela fica toda branca quando clico no menu", "categorias_esperadas": ["suporte_tecnico"], "conjunto": "desenvolvimento"},
+    {"id": 8, "mensagem": "O aplicativo fecha sozinho toda hora", "categorias_esperadas": ["suporte_tecnico"], "conjunto": "avaliacao"},
+    {"id": 9, "mensagem": "O app ta travano muito", "categorias_esperadas": ["suporte_tecnico"], "conjunto": "avaliacao"},
+    {"id": 10, "mensagem": "Depois da atualização não consigo abrir as páginas", "categorias_esperadas": ["suporte_tecnico"], "conjunto": "avaliacao"},
+
+    {"id": 11, "mensagem": "Gostaria de alterar meu e-mail cadastrado", "categorias_esperadas": ["cadastro_acesso"], "conjunto": "desenvolvimento"},
+    {"id": 12, "mensagem": "Não lembro minhas credenciais", "categorias_esperadas": ["cadastro_acesso"], "conjunto": "desenvolvimento"},
+    {"id": 13, "mensagem": "Troquei de celular e perdi meu acesso", "categorias_esperadas": ["cadastro_acesso"], "conjunto": "avaliacao"},
+    {"id": 14, "mensagem": "Como faço pra mudar meu nome no sistema?", "categorias_esperadas": ["cadastro_acesso"], "conjunto": "avaliacao"},
+    {"id": 15, "mensagem": "Meu código de autenticação nunca chega", "categorias_esperadas": ["cadastro_acesso"], "conjunto": "avaliacao"},
+
+    {"id": 16, "mensagem": "Vocês possuem alguma oferta para empresas?", "categorias_esperadas": ["comercial"], "conjunto": "desenvolvimento"},
+    {"id": 17, "mensagem": "Quais planos vocês disponibilizam?", "categorias_esperadas": ["comercial"], "conjunto": "desenvolvimento"},
+    {"id": 18, "mensagem": "Tem desconto para contratar por um ano?", "categorias_esperadas": ["comercial"], "conjunto": "avaliacao"},
+    {"id": 19, "mensagem": "Quero fazer um orçamento", "categorias_esperadas": ["comercial"], "conjunto": "avaliacao"},
+    {"id": 20, "mensagem": "Gostaria de conhecer as vantagens do plano premium", "categorias_esperadas": ["comercial"], "conjunto": "avaliacao"},
+
+    {"id": 21, "mensagem": "Olá, gostaria de uma informação", "categorias_esperadas": [], "conjunto": "desenvolvimento"},
+    {"id": 22, "mensagem": "Qual o horário de atendimento?", "categorias_esperadas": [], "conjunto": "avaliacao"},
+    {"id": 23, "mensagem": "Obrigado pela atenção", "categorias_esperadas": [], "conjunto": "avaliacao"},
+    {"id": 24, "mensagem": "Gostaria de falar com um atendente", "categorias_esperadas": [], "conjunto": "avaliacao"},
+    {"id": 25, "mensagem": "Onde fica a sede da empresa?", "categorias_esperadas": [], "conjunto": "avaliacao"},
+
+    {"id": 26, "mensagem": "Meu boleto está vencido e o aplicativo apresenta uma falha", "categorias_esperadas": ["financeiro", "suporte_tecnico"], "conjunto": "desenvolvimento"},
+    {"id": 27, "mensagem": "Esqueci minha senha e preciso consultar minhas cobranças", "categorias_esperadas": ["cadastro_acesso", "financeiro"], "conjunto": "avaliacao"},
+    {"id": 28, "mensagem": "Quero conhecer os planos e solicitar o reembolso de uma compra anterior", "categorias_esperadas": ["comercial", "financeiro"], "conjunto": "avaliacao"},
+    {"id": 29, "mensagem": "Quero alterar meus dados cadastrais e resolver um bug na tela inicial", "categorias_esperadas": ["cadastro_acesso", "suporte_tecnico"], "conjunto": "avaliacao"},
+    {"id": 30, "mensagem": "Gostaria de contratar outro serviço e recuperar minha senha", "categorias_esperadas": ["comercial", "cadastro_acesso"], "conjunto": "avaliacao"}
+]

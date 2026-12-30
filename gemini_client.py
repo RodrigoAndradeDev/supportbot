@@ -1,8 +1,10 @@
-from config import get_gemini_api_key
-import requests
-from prompts import PROMPT_CLASSIFICACAO
 import json
+
+import requests
+
 from categorias import categorias
+from config import get_gemini_api_key
+from prompts import PROMPT_CLASSIFICACAO
 
 def gerar_resposta(mensagem: str) -> str:
     api_key = get_gemini_api_key()
